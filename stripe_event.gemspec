@@ -14,8 +14,8 @@ Gem::Specification.new do |s|
   s.summary     = "Stripe webhook integration for Rails applications."
   s.description = "Stripe webhook integration for Rails applications."
 
-  s.files       = `git ls-files`.split("\n")
-  s.test_files  = `git ls-files -- Appraisals {spec,gemfiles}/*`.split("\n")
+  s.files       = Dir["{app,config,lib}/**/*"].select { |path| File.file?(path) } +
+                  %w[CHANGELOG.md LICENSE.md README.md]
 
   s.add_dependency "activesupport", ">= 3.1"
   s.add_dependency "stripe", [">= 2.8", "< 21"]
